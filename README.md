@@ -2,7 +2,7 @@
 
 开源（MIT）的局域网文件快传项目：Android 手机与 Windows 电脑在同一 Wi-Fi 或热点下自动发现、直接互传文件，不登录、不上云、不压缩。本仓库包含 Android 客户端、Windows 桌面版源码以及下载站。
 
-- 安装链接（下载站）：https://ojeniri188-prog.github.io/landrop/
+- 安装链接（下载站）：https://landrop-site.pages.dev/（备用 GitHub Pages：https://ojeniri188-prog.github.io/landrop/）
 - 发布页（安装包下载）：https://github.com/ojeniri188-prog/landrop/releases
 
 > **AI 辅助完成声明**：本项目的全部内容——包括 Android 客户端与 Windows 桌面版的代码、下载站的页面与样式、文案、截图处理与本说明文档——均由 AI 辅助完成：由 AI（Claude）生成和编写，人工提出需求、审核、测试并决定发布。项目按「现状」（AS IS）提供，不附带任何明示或暗示的担保，使用风险自负；详见 [LICENSE](LICENSE)。
@@ -96,19 +96,27 @@ python -m http.server 8080 --bind 0.0.0.0
 
 Windows 防火墙首次可能询问，允许 Python 的局域网访问即可。
 
-## 发布到互联网（当前方案：GitHub Pages + Releases）
+## 发布到互联网（当前方案：Cloudflare Pages + GitHub 自动部署，GitHub Pages 备用）
 
 - 仓库：`https://github.com/ojeniri188-prog/landrop`（公开）
-- 站点地址（安装链接）：`https://ojeniri188-prog.github.io/landrop/`
-- Pages 源：`main` 分支根目录，无需构建命令
-- 进仓库的文件：`index.html`、`assets/`、`site.webmanifest`、`downloads/LanDrop-v1.2.5.apk`、`README.md`
+- 站点地址（安装链接）：`https://landrop-site.pages.dev/`
+- 备用站点（GitHub Pages）：`https://ojeniri188-prog.github.io/landrop/`
+- Cloudflare Pages 项目名 `landrop-site`（`landrop.pages.dev` 已被他人占用），连接 Git 仓库的 `main` 分支，push 后自动部署：
+  - 框架预设：`None`
+  - 构建命令：`mkdir -p dist && cp -r index.html assets downloads site.webmanifest LICENSE _headers dist/`
+  - 构建输出目录：`dist`
+- `_headers`：`.apk` 的 MIME 为 `application/vnd.android.package-archive`，加附件下载头；`/assets/*` 和 `/downloads/*` 缓存 1 天
+- 进仓库的文件：`index.html`、`assets/`、`site.webmanifest`、`downloads/LanDrop-v1.2.5.apk`、`_headers`、`README.md`
 - 不进仓库的文件（见 `.gitignore`）：旧版 APK 和两个约 92 MB 的 Windows 安装包
 - Windows 桌面版安装包放在 GitHub Releases，标签 `v1.2.5`，附件：
   - `LanDrop-1.0.9-setup.exe` → `https://github.com/ojeniri188-prog/landrop/releases/download/v1.2.5/LanDrop-1.0.9-setup.exe`
   - `LanDrop-1.0.9-portable.zip` → `https://github.com/ojeniri188-prog/landrop/releases/download/v1.2.5/LanDrop-1.0.9-portable.zip`
 - `index.html` 里这两个按钮的 `href` 已指向上面的 Releases 地址
+- Cloudflare Pages 单文件上限 25 MiB：16 MB 的 APK 可直接托管；两个约 92 MB 的桌面安装包不能随 Pages 部署，继续走 Releases（或改放 Cloudflare R2）
 
-首次启用 Pages：仓库 Settings → Pages → Build and deployment → Source 选 `Deploy from a branch`，Branch 选 `main` / `(root)`，保存后等 1–2 分钟。
+首次绑定 Cloudflare Pages：Dashboard → Workers & Pages → Create → Pages → Connect to Git → 选择本仓库 → 按上面的构建设置保存并部署。
+
+GitHub Pages 仍保留为备用：源为 `main` 分支根目录，无需构建命令；仓库 Settings → Pages → Build and deployment → Source 选 `Deploy from a branch`，Branch 选 `main` / `(root)`。
 
 也可以换用其他静态托管：
 
