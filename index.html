@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAN DROP · 局域网文件快传</title>
+  <meta name="description" content="LAN DROP 是一款不登录、不上云、不压缩的局域网文件传输工具，支持 Android 手机与 Windows 电脑互传。同一 Wi-Fi 或热点下自动发现附近设备，支持多文件暂存、3 路并发、实时进度、动态照片与接收文件管理。">
+  <meta name="keywords" content="局域网传文件,Android,Windows,电脑传手机,WiFi 传输,热点传输,LAN DROP">
+  <meta name="theme-color" content="#050D0B">
+  <link rel="icon" href="assets/app-icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/app-icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LAN DROP · 局域网文件快传">
+  <meta property="og:description" content="把文件，丢给同一 Wi-Fi 下的另一台手机或电脑。Android 与 Windows 互传，不登录、不上云、不压缩。">
+  <meta property="og:image" content="https://ojeniri188-prog.github.io/landrop/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LAN DROP · 局域网文件快传">
+  <meta name="twitter:description" content="把文件，丢给同一 Wi-Fi 下的另一台手机或电脑。Android 与 Windows 互传。">
+  <meta name="twitter:image" content="https://ojeniri188-prog.github.io/landrop/assets/og-image.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        document.documentElement.classList.add('js');
+        var stored = localStorage.getItem('landrop-theme');
+        var params = null;
+        try { params = new URLSearchParams(location.search); } catch (e) {}
+        var forced = params ? params.get('theme') : null;
+        var theme = (forced === 'light' || forced === 'dark')
+          ? forced
+          : (stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+        document.documentElement.dataset.theme = theme;
+        if (params && params.get('reveal') === 'all') {
+          document.documentElement.classList.add('reveal-all');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-radar" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/>
+      <path d="M12 12l6.6-6.6"/><circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-files" viewBox="0 0 24 24">
+      <path d="M8 3h5.2L18 7.8V17H8z"/><path d="M8 7H5v14h10v-3"/>
+    </symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24">
+      <path d="M4 9.2a12 12 0 0 1 16 0"/><path d="M7 12.6a8 8 0 0 1 10 0"/>
+      <path d="M10 16a3.4 3.4 0 0 1 4 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3 7a2 2 0 0 1 2-2h4.6l2 2H19a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12l5 5L20 7"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>
+    </symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/>
+      <path d="M21 15.5l-5-5L5 19"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="LAN DROP 首页">
+        <img src="assets/app-icon-192.png" width="34" height="34" alt="">
+        <span>LAN DROP</span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#features">功能</a>
+        <a href="#ui">界面</a>
+        <a href="#how">使用</a>
+        <a href="#faq">问答</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#download" aria-label="下载 LAN DROP">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>下载</span>
+        </a>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="radar" aria-hidden="true">
+        <span class="radar-ring r1"></span>
+        <span class="radar-ring r2"></span>
+        <span class="radar-ring r3"></span>
+        <span class="radar-sweep"></span>
+        <span class="radar-core"></span>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal"><span class="live-dot"></span> 局域网文件快传 · 手机 ↔ 电脑 · 无需登录</span>
+          <h1 class="reveal">把文件，<br><span class="grad">丢到手机或电脑。</span></h1>
+          <p class="lede reveal">同一 Wi-Fi 或热点下，打开 LAN DROP，附近设备自动出现；选文件、点发送，就这样。Android 手机与 Windows 电脑都能互传，不上云、不压缩、不注册。</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary btn-lg" href="downloads/LanDrop-v1.2.5.apk" download="LanDrop-v1.2.5.apk" type="application/vnd.android.package-archive" data-download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span>下载 Android APK</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#how">
+              <span>看看怎么用</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+          <p class="meta reveal">Android v1.2.5 · Windows 桌面版 v1.0.9 · 同一局域网直接互传</p>
+          <ul class="trust reveal" aria-label="产品特点">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 无账号</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 无广告</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 不申请存储权限</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone hero-phone reveal">
+            <img src="assets/home.webp" width="720" height="1600" alt="LAN DROP 首页：预览本地文件、管理接收文件、清空列表三个入口，中间是待发送虚线框，下方是附近设备">
+          </div>
+          <div class="float-chip chip-a reveal"><span class="live-dot"></span> 192.168.43.7 · 可被发现</div>
+          <div class="float-chip chip-b reveal"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> 2 台设备已发现</div>
+          <div class="float-chip chip-c reveal"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg> 12.4 MB/s · 直传中</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">WHY LAN DROP</span>
+          <h2>不绕路，才够快。</h2>
+          <p>文件不需要先去一趟云端。两台设备在同一局域网里直接点对点传输，手机和 Windows 电脑都能互传。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg></span>
+            <h3>打开就能发现</h3>
+            <p>同一 Wi-Fi 下自动出现，手机和电脑互相可见，不用配对、不用输入 IP。每 2 秒广播一次心跳。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <h3>手机 ↔ 电脑互通</h3>
+            <p>Windows 桌面版使用同一套局域网协议：拖放文件或整个文件夹，直接发到手机；设备卡片用电脑 / 手机图标区分。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <h3>热点也能传</h3>
+            <p>没有路由器？一台开热点，另一台连上就能传。除广播外还有单播回应和 TCP hello 双向兜底，热点主机和客户端都能发现。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
+            <h3>多文件 3 路并发</h3>
+            <p>先选一批文件暂存，再选设备发送；每个文件独立连接，最多 3 路并发，实时显示百分比、大小和速度，可随时取消。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg></span>
+            <h3>动态照片也能发</h3>
+            <p>相册动态照片或大小上报不一致的特殊文件，会自动按真实内容复制重试；能读到完整图片就照常发送，读不出来的才提示另存。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>
+            <h3>后台接收，熄屏也稳</h3>
+            <p>前台服务持续接收，通知栏可一键停止；传输时持有 Wi-Fi 锁和 CPU 唤醒锁。设置里还能改设备名、关闭「允许接收文件」。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h3>收到的文件好管理</h3>
+            <p>在应用内打开、另存到系统下载/LanDrop 或删除；传输记录保留最近 7 天（最多 500 条），支持一键清空。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>不申请存储权限</h3>
+            <p>文件选择交给系统选择器，应用只拿本次选中文件的临时访问权；无账号、无广告、无统计脚本。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span>
+            <h3>深色 / 浅色都好看</h3>
+            <p>深色米白、浅色石墨，手机和桌面版都是同一套配色，切换时颜色平滑过渡。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ui" id="ui">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">THE INTERFACE</span>
+          <h2>手机、电脑，同一套界面。</h2>
+          <p>手机版三个入口、Windows 桌面版同样清晰：添加文件、管理接收文件、清空列表，深色和浅色都保持同一套安静的设计。</p>
+        </div>
+        <div class="ui-grid">
+          <figure class="ui-shot reveal">
+            <div class="phone small">
+              <img src="assets/home.webp" width="720" height="1600" alt="LAN DROP 1.2.5 浅色主题首页：预览本地文件、管理接收文件、清空列表和待发送虚线框" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>一眼就会用的首页</strong>
+              <span>大虚线框就是待发送区，选中的文件会排在这里。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-shot reveal">
+            <div class="phone small">
+              <img src="assets/phone-home-peer.webp" width="720" height="1600" alt="LAN DROP 1.2.5 深色首页：附近的设备里自动发现一台 Windows 11 电脑" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>手机和电脑自动发现</strong>
+              <span>同一 Wi-Fi 下，附近的电脑带电脑图标出现，点一下就能选中发送。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-shot reveal">
+            <div class="phone small">
+              <img src="assets/phone-received.webp" width="720" height="1600" alt="LAN DROP 1.2.5 深色接收文件页：列出已收到文件，可下载到系统下载目录或删除" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>接收文件随手管理</strong>
+              <span>打开、另存到系统下载、删除都在这一页；记录仍会保留。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-shot reveal">
+            <div class="phone small">
+              <img src="assets/phone-settings.webp" width="720" height="1600" alt="LAN DROP 1.2.5 深色设置面板：设备名称、深色浅色外观、允许接收文件开关、接收目录、端口和版本 1.2.5" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>设置都在一页</strong>
+              <span>改设备名称、切深浅主题、开关「允许接收文件」；版本 1.2.5。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-shot reveal">
+            <img class="desktop-shot" src="assets/desktop-light.png" width="1400" height="950" alt="LAN DROP Windows 桌面版浅色界面：添加文件、管理接收文件、清空列表，附近已发现一台手机" loading="lazy">
+            <figcaption>
+              <strong>Windows 桌面版</strong>
+              <span>拖放文件或整个文件夹进虚线框，附近的手机会自动出现。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="ui-shot reveal">
+            <img class="desktop-shot" src="assets/desktop-dark.png" width="1400" height="950" alt="LAN DROP Windows 桌面版深色界面" loading="lazy">
+            <figcaption>
+              <strong>深色主题一样安静</strong>
+              <span>手机和电脑共用同一套配色，桌面上也能一键切换。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">HOW IT WORKS</span>
+          <h2>四步，传完。</h2>
+          <p>不用注册账号，也不用把设备都连到互联网。同一个局域网就够了，Android 手机和 Windows 电脑都支持。</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <h3>连同一个网络</h3>
+            <p>两台设备（Android 手机、Windows 电脑均可）连接同一 Wi-Fi，或一台开热点、另一台连上。</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg></span>
+            <h3>打开 LAN DROP</h3>
+            <p>都打开应用。手机和电脑会自动出现在「附近的设备」里，图标区分设备类型。</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
+            <h3>选择文件</h3>
+            <p>手机点「预览本地文件」多选；电脑把文件或整个文件夹直接拖进虚线框。</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>
+            <h3>选设备，发送</h3>
+            <p>点选接收方，按发送。最多 3 路并发，对方自动接收，进度和速度都看得见。</p>
+          </li>
+        </ol>
+        <div class="how-note reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <p>手机接收端会自动保存到应用专属目录，可在「传输记录」里点开；点下载图标会另存到系统下载/LanDrop（Android 10+）。Windows 桌面版默认保存到「下载\LanDrop」，可在设置里改。传输未加密，请只在可信局域网使用。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head reveal">
+          <span class="kicker">QUESTIONS</span>
+          <h2>你可能想问。</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>需要连接互联网吗？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>不需要。两台设备只要在同一个 Wi-Fi 或热点下就能传。热点主机即使继续使用移动数据，也不影响局域网传输。</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>支持电脑或 iPhone 吗？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>支持 Android ↔ Android、Android ↔ Windows 桌面版（Windows 10 / 11），以及 Windows ↔ Windows。桌面版提供安装版和绿色版，和手机使用同一套局域网协议，自动互相发现。iPhone、macOS 和电脑浏览器访问暂不支持。</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>文件保存在哪里？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>手机接收端先保存到应用专属目录 <code>Android/data/com.landrop.app/files/Download/LanDrop</code>，在「传输记录」里可以直接打开；点接收文件页的下载图标会另存到系统下载/LanDrop。Windows 桌面版默认保存到「下载\LanDrop」，可以在设置里改成任意可写文件夹。</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>动态照片能发吗？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>可以。有些相册对动态照片只提供静态图加一小段私有数据，或者上报的大小和实际读到的内容不一致；LAN DROP 会先复制到临时缓存，再按真实长度重试，只要读到的内容是完整图片就照常发送。完全读不出内容时，才会提示先保存到本地。</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>能改设备名或拒绝接收吗？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>可以。手机在右上角设置里改「设备名称」、切换深色 / 浅色，或关闭「允许接收文件」；关闭后对方会收到「对方已关闭接收」的提示。改名后会立即重新广播，正在进行的传输不会中断。桌面版设置里也能改设备名、主题和接收目录。</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>为什么搜不到另一台设备？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>先确认两台设备在同一 Wi-Fi/热点下。路由器的「AP 隔离」「访客网络隔离」会阻断设备间通信；部分热点也会隔离客户端。LAN DROP 除了广播还会向网关单播发现包，并用 TCP hello 双向兜底；如果仍搜不到，可以换一个普通 Wi-Fi，或让一台设备开热点、另一台连接。电脑端首次启动请在防火墙提示里点「允许」。</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>传输加密吗？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>目前没有加密和认证，同一局域网内其他设备也可能向你发起传输。请只在可信网络使用，不要传输敏感文件。</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>安装时提示未知来源 / 不受信任怎么办？<svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>Android 直接安装 APK 时会提示未知来源，允许浏览器或文件管理器「安装未知应用」即可；APK 是 debug 签名的测试包，不适合上架应用商店。Windows 安装包没有代码签名，SmartScreen 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」即可。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download-section" id="download">
+      <div class="wrap">
+        <div class="download-card">
+          <div class="download-main">
+            <div class="download-head">
+              <img src="assets/app-icon.png" width="72" height="72" alt="" class="download-icon">
+              <div>
+                <span class="kicker">GET THE APP</span>
+                <h2>下载 LAN DROP</h2>
+              </div>
+            </div>
+            <p class="download-lede">同一局域网，文件直达。两台 Android 设备都装上就能开始；也可以搭配 Windows 桌面版，手机和电脑互传。</p>
+            <div class="download-meta">
+              <span>v1.2.5</span><span>约 16 MB</span><span>Android 8.0+</span><span class="debug-tag">Debug 测试版</span>
+            </div>
+            <a class="btn btn-primary btn-xl" id="downloadBtn" href="downloads/LanDrop-v1.2.5.apk" download="LanDrop-v1.2.5.apk" type="application/vnd.android.package-archive">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span>下载 Android APK</span>
+            </a>
+            <p class="download-note">安装时如提示「未知来源」，允许浏览器/文件管理器安装即可。APK 为 debug 签名测试包。</p>
+          </div>
+          <aside class="download-side">
+            <div class="hash-box">
+              <span class="hash-label">SHA-256</span>
+              <code id="shaValue">a9169ad59d68b20f52c7bb8f878b939acf48076fc9effd5a84adaf36bca81883</code>
+              <button class="copy-btn" id="copySha" type="button" data-copy="a9169ad59d68b20f52c7bb8f878b939acf48076fc9effd5a84adaf36bca81883">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span id="copyLabel">复制</span>
+              </button>
+            </div>
+            <ul class="install-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Android 8.0 及以上</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 不申请存储 / 媒体权限</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 同一 Wi-Fi 或热点使用</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 无账号、无广告</li>
+            </ul>
+            <p class="install-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> 传输未加密，请只在可信网络使用。</p>
+          </aside>
+        </div>
+
+        <div class="download-card" id="windows">
+          <div class="download-main">
+            <div class="download-head">
+              <span class="download-icon download-icon-glyph" aria-hidden="true"><svg class="icon"><use href="#i-monitor"/></svg></span>
+              <div>
+                <span class="kicker">WINDOWS DESKTOP</span>
+                <h2>下载桌面版</h2>
+              </div>
+            </div>
+            <p class="download-lede">Windows 电脑和手机在同一局域网直接互传。支持把文件或整个文件夹拖进虚线框、3 路并发、自定义接收目录，和手机版使用同一套协议。</p>
+            <div class="download-meta">
+              <span>v1.0.9</span><span>安装版 92 MB · 绿色版 91 MB</span><span>Windows 10 / 11</span><span>无需管理员权限</span>
+            </div>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-xl" href="https://github.com/ojeniri188-prog/landrop/releases/download/v1.2.5/LanDrop-1.0.9-setup.exe" download="LanDrop-1.0.9-setup.exe">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                <span>下载安装版 (.exe)</span>
+              </a>
+              <a class="btn btn-ghost btn-xl" href="https://github.com/ojeniri188-prog/landrop/releases/download/v1.2.5/LanDrop-1.0.9-portable.zip" download="LanDrop-1.0.9-portable.zip">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                <span>下载绿色版 (.zip)</span>
+              </a>
+            </div>
+            <p class="download-note">安装包未做代码签名，Windows SmartScreen 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」即可。首次启动会请求防火墙放行 UDP 45888 / TCP 45889，选「允许」。绿色版解压后要保留整个文件夹，双击里面的 <code>LanDrop.exe</code>。</p>
+          </div>
+          <aside class="download-side">
+            <div class="hash-group">
+              <div class="hash-box">
+                <span class="hash-label">安装版 SHA-256</span>
+                <code>91d43dad77d381b7bbe42078cd9865482895f3536bddd4c24365c73a9ffdbbdd</code>
+                <button class="copy-btn" type="button" data-copy="91d43dad77d381b7bbe42078cd9865482895f3536bddd4c24365c73a9ffdbbdd">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <div class="hash-box">
+                <span class="hash-label">绿色版 SHA-256</span>
+                <code>fbb728930b154caa0981703b76dba6f7d45131d3b8dfdbfc41ca51e1f10f093f</code>
+                <button class="copy-btn" type="button" data-copy="fbb728930b154caa0981703b76dba6f7d45131d3b8dfdbfc41ca51e1f10f093f">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+            </div>
+            <ul class="install-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Windows 10 / 11</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 与 Android 版共用同一套局域网协议</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 不需要管理员权限，装在当前用户下</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 安装版 / 绿色版任选其一</li>
+            </ul>
+            <p class="install-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> 传输未加密，请只在可信网络使用。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="assets/app-icon-192.png" width="32" height="32" alt="">
+        <div><strong>LAN DROP</strong><span>同一局域网，文件直达。</span></div>
+      </div>
+      <p class="footer-fine">Android · Windows 桌面版 · 局域网直传 · 不经过云端 · 无账号 / 无广告</p>
+      <p class="footer-fine">传输未加密，请只在可信网络使用 · © <span id="year">2026</span> LAN DROP</p>
+      <a class="back-top" href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

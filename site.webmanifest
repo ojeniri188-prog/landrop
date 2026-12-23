@@ -1,0 +1,16 @@
+{
+  "name": "LAN DROP · 局域网文件快传",
+  "short_name": "LAN DROP",
+  "description": "LAN DROP 局域网文件快传下载页：Android 手机与 Windows 电脑互传",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050D0B",
+  "theme_color": "#050D0B",
+  "icons": [
+    {
+      "src": "assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

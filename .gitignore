@@ -1,0 +1,8 @@
+# 旧版安装包，不随站点仓库发布
+downloads/LanDrop-v1.2.1.apk
+downloads/LanDrop-v1.2.2.apk
+downloads/LanDrop-v1.2.3.apk
+
+# Windows 桌面版约 92 MB，走 GitHub Releases，不进 Pages 仓库
+downloads/LanDrop-1.0.9-setup.exe
+downloads/LanDrop-1.0.9-portable.zip
