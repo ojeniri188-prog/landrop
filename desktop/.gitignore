@@ -1,0 +1,6 @@
+.gradle/
+build/
+.screenshots/
+local.properties
+*.logbin/
+release/

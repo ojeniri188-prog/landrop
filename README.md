@@ -1,11 +1,32 @@
-# LAN DROP 下载站
+# LAN DROP · 局域网文件快传
 
-静态单页下载站，纯 HTML / CSS / JavaScript，无后端、无构建步骤、无外部依赖。
+开源（MIT）的局域网文件快传项目：Android 手机与 Windows 电脑在同一 Wi-Fi 或热点下自动发现、直接互传文件，不登录、不上云、不压缩。本仓库包含 Android 客户端、Windows 桌面版源码以及下载站。
 
-## 文件
+- 安装链接（下载站）：https://ojeniri188-prog.github.io/landrop/
+- 发布页（安装包下载）：https://github.com/ojeniri188-prog/landrop/releases
+
+> **AI 辅助完成声明**：本项目的全部内容——包括 Android 客户端与 Windows 桌面版的代码、下载站的页面与样式、文案、截图处理与本说明文档——均由 AI 辅助完成：由 AI（Claude）生成和编写，人工提出需求、审核、测试并决定发布。项目按「现状」（AS IS）提供，不附带任何明示或暗示的担保，使用风险自负；详见 [LICENSE](LICENSE)。
+
+## 仓库结构
 
 ```text
-internet/
+.
+├─ index.html / assets/ / site.webmanifest   # 下载站页面（GitHub Pages 根目录）
+├─ downloads/                                # Android APK 安装包
+├─ android/                                  # Android 客户端源码（Kotlin + Jetpack Compose）
+├─ desktop/                                  # Windows 桌面版源码（Kotlin + Compose Desktop）
+├─ LICENSE                                   # MIT 许可证
+└─ README.md
+```
+
+## 下载站说明
+
+下载站本身是静态单页，纯 HTML / CSS / JavaScript，无后端、无构建步骤、无外部依赖。
+
+### 文件
+
+```text
+.
 ├─ index.html                        # 页面
 ├─ assets/
 │  ├─ styles.css                     # 样式（深色 / 浅色主题、响应式）

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LAN Drop</string>
+    <string name="channel_name">局域网快传</string>
+    <string name="channel_description">保持文件接收服务在后台运行</string>
+</resources>
