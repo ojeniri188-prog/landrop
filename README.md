@@ -2,7 +2,7 @@
 
 开源（MIT）的局域网文件快传项目：Android 手机与 Windows 电脑在同一 Wi-Fi 或热点下自动发现、直接互传文件，不登录、不上云、不压缩。本仓库包含 Android 客户端、Windows 桌面版源码以及下载站。
 
-- 安装链接（下载站）：https://landrop-site.pages.dev/（备用 GitHub Pages：https://ojeniri188-prog.github.io/landrop/）
+- 安装链接（下载站）：https://landrop.1253705.xyz/（Cloudflare Pages 自定义域名；备用 GitHub Pages：https://ojeniri188-prog.github.io/landrop/）
 - 发布页（安装包下载）：https://github.com/ojeniri188-prog/landrop/releases
 
 > **AI 辅助完成声明**：本项目的全部内容——包括 Android 客户端与 Windows 桌面版的代码、下载站的页面与样式、文案、截图处理与本说明文档——均由 AI 辅助完成：由 AI（Claude）生成和编写，人工提出需求、审核、测试并决定发布。项目按「现状」（AS IS）提供，不附带任何明示或暗示的担保，使用风险自负；详见 [LICENSE](LICENSE)。
@@ -99,7 +99,9 @@ Windows 防火墙首次可能询问，允许 Python 的局域网访问即可。
 ## 发布到互联网（当前方案：Cloudflare Pages + GitHub 自动部署，GitHub Pages 备用）
 
 - 仓库：`https://github.com/ojeniri188-prog/landrop`（公开）
-- 站点地址（安装链接）：`https://landrop-site.pages.dev/`
+- 站点地址（安装链接）：`https://landrop.1253705.xyz/`
+- 自定义域名：`1253705.xyz` 托管在同账号 Cloudflare DNS 下，子域名 `landrop` 绑定到 Pages 项目（`landrop.1253705.xyz` CNAME → `landrop-site.pages.dev`，Cloudflare 自动签发 HTTPS 证书）
+- Pages 默认地址：`https://landrop-site.pages.dev/`
 - 备用站点（GitHub Pages）：`https://ojeniri188-prog.github.io/landrop/`
 - Cloudflare Pages 项目名 `landrop-site`（`landrop.pages.dev` 已被他人占用），连接 Git 仓库的 `main` 分支，push 后自动部署：
   - 框架预设：`None`
