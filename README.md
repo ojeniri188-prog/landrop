@@ -103,10 +103,9 @@ Windows 防火墙首次可能询问，允许 Python 的局域网访问即可。
 - 自定义域名：`1253705.xyz` 托管在同账号 Cloudflare DNS 下，子域名 `landrop` 绑定到 Pages 项目（`landrop.1253705.xyz` CNAME → `landrop-site.pages.dev`，Cloudflare 自动签发 HTTPS 证书）
 - Pages 默认地址：`https://landrop-site.pages.dev/`
 - 备用站点（GitHub Pages）：`https://ojeniri188-prog.github.io/landrop/`
-- Cloudflare Pages 项目名 `landrop-site`（`landrop.pages.dev` 已被他人占用），连接 Git 仓库的 `main` 分支，push 后自动部署：
-  - 框架预设：`None`
-  - 构建命令：`mkdir -p dist && cp -r index.html assets downloads site.webmanifest LICENSE _headers dist/`
-  - 构建输出目录：`dist`
+- Cloudflare Pages 项目名 `landrop-site`（`landrop.pages.dev` 已被他人占用），由 GitHub Actions 自动部署：`.github/workflows/deploy-pages.yml` 在 push 到 `main` 时运行，把站点文件复制到 `dist/` 后用 `wrangler pages deploy` 上传
+  - 仓库 Secrets：`CLOUDFLARE_API_TOKEN`（权限：账户 → Cloudflare Pages → 编辑；区域 → DNS → 编辑）、`CLOUDFLARE_ACCOUNT_ID`
+  - 本地手动部署：`python tools/cf_deploy.py`（见 LanDrop 目录的 `tools/`），或 `npx wrangler pages deploy dist --project-name=landrop-site`
 - `_headers`：`.apk` 的 MIME 为 `application/vnd.android.package-archive`，加附件下载头；`/assets/*` 和 `/downloads/*` 缓存 1 天
 - 进仓库的文件：`index.html`、`assets/`、`site.webmanifest`、`downloads/LanDrop-v1.2.5.apk`、`_headers`、`README.md`
 - 不进仓库的文件（见 `.gitignore`）：旧版 APK 和两个约 92 MB 的 Windows 安装包
@@ -116,7 +115,7 @@ Windows 防火墙首次可能询问，允许 Python 的局域网访问即可。
 - `index.html` 里这两个按钮的 `href` 已指向上面的 Releases 地址
 - Cloudflare Pages 单文件上限 25 MiB：16 MB 的 APK 可直接托管；两个约 92 MB 的桌面安装包不能随 Pages 部署，继续走 Releases（或改放 Cloudflare R2）
 
-首次绑定 Cloudflare Pages：Dashboard → Workers & Pages → Create → Pages → Connect to Git → 选择本仓库 → 按上面的构建设置保存并部署。
+Cloudflare Pages 项目已创建（Direct Upload 类型），自定义域 `landrop.1253705.xyz` 已在项目 → 自定义域中绑定，DNS 记录与 HTTPS 证书由 Cloudflare 自动管理。重新创建时：Dashboard → Workers & Pages → Create → Pages → Direct Upload，配好 Actions Secrets 后 push 一次即自动部署。
 
 GitHub Pages 仍保留为备用：源为 `main` 分支根目录，无需构建命令；仓库 Settings → Pages → Build and deployment → Source 选 `Deploy from a branch`，Branch 选 `main` / `(root)`。
 
